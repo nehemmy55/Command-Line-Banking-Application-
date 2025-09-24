@@ -7,12 +7,14 @@ import java.util.List;
     double balance;
     Customer owner;
 
-    public Account(String accountNumber, String name, double balance, Customer owner) {
+    public Account(String accountNumber, double balance, Customer owner) {
         this.accountNumber = accountNumber;
         this.balance = balance;
         this.owner = owner;
     }
-    public String getAccountNumber() {return accountNumber;};
+
+
+       public String getAccountNumber() {return accountNumber;};
     public double getBalance() {
         return balance;
     };
@@ -21,6 +23,7 @@ import java.util.List;
 
     void deposit(double amount){
         balance = balance + amount;
+        addTransaction(new Transaction("DEPOSIT", amount));
     };
 
     abstract void withdraw(double amount) throws InsufficientFundsException;
@@ -37,8 +40,7 @@ import java.util.List;
 
     public void  printStatement(){
         for  (Transaction transaction : transactions) {
-            System.out.printf("== %s |  %s == | %d ",transaction.getTimestamp(),transaction.type,owner);
-
-
+            System.out.printf("== %s |  %s == | %s | %.2f%n",transaction.getTimestamp(),transaction.type,owner,transaction.amount);
     }
+        System.out.println("========================");
 }}
